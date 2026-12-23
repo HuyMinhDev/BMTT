@@ -1,0 +1,326 @@
+[
+ {
+  "so": 1,
+  "canh": "open",
+  "doan": 1,
+  "bat_dau": 0.08,
+  "ket_thuc_ai": 5.54,
+  "toi_da_den": 6.11,
+  "loi": "Máy chủ Orion vừa cài một bản cập nhật có chữ ký số hợp lệ."
+ },
+ {
+  "so": 2,
+  "canh": "open",
+  "doan": 2,
+  "bat_dau": 6.26,
+  "ket_thuc_ai": 9.1,
+  "toi_da_den": 11.85,
+  "loi": "Điều gì có thể xảy ra tiếp theo?"
+ },
+ {
+  "so": 3,
+  "canh": "supply",
+  "doan": 1,
+  "bat_dau": 12.35,
+  "ket_thuc_ai": 22.33,
+  "toi_da_den": 23.52,
+  "loi": "Năm hai nghìn không trăm hai mươi, SUNBURST đã có mặt trong bản dựng Orion trước khi SolarWinds ký và phân phối bản cập nhật."
+ },
+ {
+  "so": 4,
+  "canh": "supply",
+  "doan": 2,
+  "bat_dau": 23.67,
+  "ket_thuc_ai": 30.04,
+  "toi_da_den": 34.85,
+  "loi": "Thành phần này đi cùng gói cập nhật qua kênh phát hành chính thức đến máy chủ khách hàng."
+ },
+ {
+  "so": 5,
+  "canh": "install",
+  "doan": 1,
+  "bat_dau": 35.35,
+  "ket_thuc_ai": 40.08,
+  "toi_da_den": 41.14,
+  "loi": "Tại doanh nghiệp giả định Minh Hải, máy chủ nhận và cài gói."
+ },
+ {
+  "so": 6,
+  "canh": "install",
+  "doan": 2,
+  "bat_dau": 41.29,
+  "ket_thuc_ai": 48.04,
+  "toi_da_den": 52.85,
+  "loi": "Chữ ký hợp lệ xác nhận bên ký và cho thấy nội dung gói vẫn nguyên vẹn kể từ lúc ký."
+ },
+ {
+  "so": 7,
+  "canh": "logs",
+  "doan": 1,
+  "bat_dau": 53.35,
+  "ket_thuc_ai": 57.27,
+  "toi_da_den": 58.39,
+  "loi": "Orion nạp một thư viện được đánh dấu bất thường."
+ },
+ {
+  "so": 8,
+  "canh": "logs",
+  "doan": 2,
+  "bat_dau": 58.54,
+  "ket_thuc_ai": 67.14,
+  "toi_da_den": 68.26,
+  "loi": "Mười hai phút sau, nhật ký DNS nội bộ ghi nhận truy vấn tới một tên miền ngoài chính sách từ cùng máy."
+ },
+ {
+  "so": 9,
+  "canh": "logs",
+  "doan": 3,
+  "bat_dau": 68.41,
+  "ket_thuc_ai": 72.73,
+  "toi_da_den": 75.85,
+  "loi": "SOC chưa có cảnh báo từ hai dòng nhật ký này."
+ },
+ {
+  "so": 10,
+  "canh": "outbound",
+  "doan": 1,
+  "bat_dau": 76.35,
+  "ket_thuc_ai": 81.49,
+  "toi_da_den": 81.98,
+  "loi": "Khi máy chủ thử kết nối tới đích ngoài, luồng đi qua cổng mạng."
+ },
+ {
+  "so": 11,
+  "canh": "outbound",
+  "doan": 2,
+  "bat_dau": 82.13,
+  "ket_thuc_ai": 87.16,
+  "toi_da_den": 88.85,
+  "loi": "Ở lượt này, Minh Hải chưa giới hạn các đích được phép kết nối."
+ },
+ {
+  "so": 12,
+  "canh": "risk",
+  "doan": 1,
+  "bat_dau": 89.35,
+  "ket_thuc_ai": 95.76,
+  "toi_da_den": 96.12,
+  "loi": "Nếu Orion có quyền quá rộng, sự cố có thể lan tới vùng quản trị danh tính."
+ },
+ {
+  "so": 13,
+  "canh": "risk",
+  "doan": 2,
+  "bat_dau": 96.27,
+  "ket_thuc_ai": 98.68,
+  "toi_da_den": 99.85,
+  "loi": "Nét đứt biểu thị nguy cơ đó."
+ },
+ {
+  "so": 14,
+  "canh": "replay",
+  "doan": 1,
+  "bat_dau": 100.35,
+  "ket_thuc_ai": 103.19,
+  "toi_da_den": 103.95,
+  "loi": "Ta quay lại thời điểm cài bản cập nhật."
+ },
+ {
+  "so": 15,
+  "canh": "replay",
+  "doan": 2,
+  "bat_dau": 104.1,
+  "ket_thuc_ai": 108.72,
+  "toi_da_den": 109.48,
+  "loi": "Vẫn là máy chủ này, vẫn là gói có chữ ký hợp lệ."
+ },
+ {
+  "so": 16,
+  "canh": "replay",
+  "doan": 3,
+  "bat_dau": 109.63,
+  "ket_thuc_ai": 113.67,
+  "toi_da_den": 115.85,
+  "loi": "Lần này Minh Hải đã áp dụng các biện pháp phòng thủ."
+ },
+ {
+  "so": 17,
+  "canh": "block",
+  "doan": 1,
+  "bat_dau": 116.35,
+  "ket_thuc_ai": 118.41,
+  "toi_da_den": 119.61,
+  "loi": "Hai sự kiện xuất hiện lại."
+ },
+ {
+  "so": 18,
+  "canh": "block",
+  "doan": 2,
+  "bat_dau": 119.76,
+  "ket_thuc_ai": 123.17,
+  "toi_da_den": 124.37,
+  "loi": "Truy vấn vẫn được ghi ở DNS nội bộ."
+ },
+ {
+  "so": 19,
+  "canh": "block",
+  "doan": 3,
+  "bat_dau": 124.52,
+  "ket_thuc_ai": 131.52,
+  "toi_da_den": 132.72,
+  "loi": "Ngay khi máy chủ thử kết nối ra ngoài, cổng mạng đối chiếu đích với danh sách đã phê duyệt."
+ },
+ {
+  "so": 20,
+  "canh": "block",
+  "doan": 4,
+  "bat_dau": 132.87,
+  "ket_thuc_ai": 137.36,
+  "toi_da_den": 139.85,
+  "loi": "Đích này nằm ngoài danh sách, nên kết nối bị chặn tại cổng."
+ },
+ {
+  "so": 21,
+  "canh": "siem",
+  "doan": 1,
+  "bat_dau": 140.35,
+  "ket_thuc_ai": 146.61,
+  "toi_da_den": 147.81,
+  "loi": "Khi dòng DNS xuất hiện, SIEM tìm thấy sự kiện nạp thư viện trên cùng máy."
+ },
+ {
+  "so": 22,
+  "canh": "siem",
+  "doan": 2,
+  "bat_dau": 147.96,
+  "ket_thuc_ai": 153.25,
+  "toi_da_den": 154.45,
+  "loi": "Hai sự kiện cách nhau mười hai phút, nằm trong cửa sổ ba mươi phút."
+ },
+ {
+  "so": 23,
+  "canh": "siem",
+  "doan": 3,
+  "bat_dau": 154.6,
+  "ket_thuc_ai": 160.69,
+  "toi_da_den": 165.85,
+  "loi": "SIEM ghép chúng thành một cảnh báo và đưa vào hàng đợi để SOC kiểm tra."
+ },
+ {
+  "so": 24,
+  "canh": "segment",
+  "doan": 1,
+  "bat_dau": 166.35,
+  "ket_thuc_ai": 173.46,
+  "toi_da_den": 177.91,
+  "loi": "Khi đường truy cập tới vùng danh tính hiện lên, phân đoạn mạng chặn luồng quản trị tại ranh giới."
+ },
+ {
+  "so": 25,
+  "canh": "segment",
+  "doan": 2,
+  "bat_dau": 178.06,
+  "ket_thuc_ai": 183.29,
+  "toi_da_den": 187.74,
+  "loi": "Tài khoản dịch vụ Orion cũng chỉ có quyền cần cho việc giám sát."
+ },
+ {
+  "so": 26,
+  "canh": "segment",
+  "doan": 3,
+  "bat_dau": 187.89,
+  "ket_thuc_ai": 191.38,
+  "toi_da_den": 199.85,
+  "loi": "Quyền quản trị danh tính nằm ngoài phạm vi được cấp."
+ },
+ {
+  "so": 27,
+  "canh": "verify",
+  "doan": 1,
+  "bat_dau": 200.35,
+  "ket_thuc_ai": 209.36,
+  "toi_da_den": 209.74,
+  "loi": "Nhân viên SOC mở cảnh báo và đối chiếu nhật ký máy chủ, nhật ký DNS và quyết định chặn tại cổng mạng."
+ },
+ {
+  "so": 28,
+  "canh": "verify",
+  "doan": 2,
+  "bat_dau": 209.89,
+  "ket_thuc_ai": 212.78,
+  "toi_da_den": 213.85,
+  "loi": "Các bản ghi đều trỏ về cùng một máy."
+ },
+ {
+  "so": 29,
+  "canh": "isolate",
+  "doan": 1,
+  "bat_dau": 214.35,
+  "ket_thuc_ai": 220.1,
+  "toi_da_den": 220.58,
+  "loi": "SOC cô lập máy chủ Orion và bảo toàn nhật ký để điều tra."
+ },
+ {
+  "so": 30,
+  "canh": "isolate",
+  "doan": 2,
+  "bat_dau": 220.73,
+  "ket_thuc_ai": 226.41,
+  "toi_da_den": 227.85,
+  "loi": "Bản sao được đưa vào kho bằng chứng trước khi nhóm kỹ thuật khôi phục hệ thống."
+ },
+ {
+  "so": 31,
+  "canh": "identity",
+  "doan": 1,
+  "bat_dau": 228.35,
+  "ket_thuc_ai": 234.31,
+  "toi_da_den": 234.78,
+  "loi": "SOC kiểm tra đăng nhập bất thường và thay đổi đặc quyền ở hệ thống danh tính."
+ },
+ {
+  "so": 32,
+  "canh": "identity",
+  "doan": 2,
+  "bat_dau": 234.93,
+  "ket_thuc_ai": 243.45,
+  "toi_da_den": 244.85,
+  "loi": "Cần rà soát các hệ thống liên quan trước khi đóng sự cố vì dấu vết xâm nhập có thể nằm ngoài máy chủ Orion."
+ },
+ {
+  "so": 33,
+  "canh": "restore",
+  "doan": 1,
+  "bat_dau": 245.35,
+  "ket_thuc_ai": 253.87,
+  "toi_da_den": 254.85,
+  "loi": "Nhóm kỹ thuật dựng lại Orion từ bộ cài sạch đã kiểm chứng, rồi kiểm tra hoạt động trước khi kết nối lại."
+ },
+ {
+  "so": 34,
+  "canh": "compare",
+  "doan": 1,
+  "bat_dau": 255.35,
+  "ket_thuc_ai": 264.84,
+  "toi_da_den": 265.22,
+  "loi": "Trước phòng thủ, kết nối đi qua, SOC chưa có cảnh báo từ hai sự kiện, và quyền rộng có thể mở đường tới vùng danh tính."
+ },
+ {
+  "so": 35,
+  "canh": "compare",
+  "doan": 2,
+  "bat_dau": 265.37,
+  "ket_thuc_ai": 272.24,
+  "toi_da_den": 273.85,
+  "loi": "Sau phòng thủ, kết nối bị chặn, SOC có cảnh báo, và đường quản trị bị giới hạn."
+ },
+ {
+  "so": 36,
+  "canh": "close",
+  "doan": 1,
+  "bat_dau": 274.35,
+  "ket_thuc_ai": 284.12,
+  "toi_da_den": 284.85,
+  "loi": "Ngay cả khi bản cập nhật đã được cài, doanh nghiệp vẫn có thể phát hiện hành vi bất thường và giới hạn phạm vi ảnh hưởng."
+ }
+]

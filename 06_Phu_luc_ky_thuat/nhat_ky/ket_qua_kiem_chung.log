@@ -1,0 +1,48 @@
+==============================================================================
+KIỂM CHỨNG GIẢ THUYẾT H1 – ORION CÓ KẾT NỐI NGOÀI HỒ SƠ
+Chuyên đề 1 · SolarWinds/SUNBURST · Doanh nghiệp giả định Minh Hải
+==============================================================================
+Thời điểm chạy (UTC) : 2026-12-23T08:02:07Z
+Cửa sổ tương quan    : 30 phút, cùng máy, DNS sau sự kiện nạp
+Số sự kiện / số ca   : 16 sự kiện UTC / 8 ca
+SHA-256 dữ liệu đầu vào:
+  b5c3cb188429a1788a26b065311221cc898543741ad52a04e2c683e8750fea71  du_lieu/su_kien_tong_hop.jsonl
+  8b44d3aa9b1abe5cf4f2c881e588e8a27acd6e8a9af348db8467f1304e1a4e80  du_lieu/nhan_ca.csv
+  1c816c51b103fd7e7b35d1bee5fe37e9219138dcf44159b385b98263ec80376b  du_lieu/chinh_sach_dns.json
+
+CẢNH BÁO H1
+  H1-001 [P1] MH-ORION-01: mh-telemetry.dll lúc 2026-11-18T02:00:00Z -> DNS telemetry-sync.c2-lab.test lúc 2026-11-18T02:05:00Z (+5 phút) [E01, E02]
+  H1-002 [P1] MH-ORION-02: mh-telemetry.dll lúc 2026-11-18T03:00:00Z -> DNS status-api.c2-lab.test lúc 2026-11-18T03:30:00Z (+30 phút) [E03, E04]
+  H1-003 [P1] MH-ORION-03: mh-telemetry.dll lúc 2026-11-18T04:00:00Z -> DNS cdn-update.c2-lab.test lúc 2026-11-18T04:18:00Z (+18 phút) [E05, E06]
+  H1-004 [P1] MH-ORION-05: mh-telemetry-canary.dll lúc 2026-11-18T06:00:00Z -> DNS canary-check.minhhai.test lúc 2026-11-18T06:10:00Z (+10 phút) [E09, E10]
+
+TICKET THIẾU DỮ LIỆU
+  GAP-001 MH-ORION-04: DNS metrics-relay.c2-lab.test [E07, E08] – DNS ngoài chính sách khi EDR mất kết nối: cần khôi phục cảm biến và điều tra thủ công
+
+ĐỐI CHIẾU NHÃN TỪNG CA
+  Ca  Nhãn   Dự đoán   Kết quả  Khớp Bảng A2  Giải thích
+  P1  dương  cảnh báo  TP       có            Đủ điều kiện H1
+  P2  dương  cảnh báo  TP       có            Đủ điều kiện H1
+  P3  dương  cảnh báo  TP       có            Đủ điều kiện H1
+  P4  dương  không     FN       có            Không có sự kiện nạp thư viện vì cảm biến EDR mất kết nối
+  N1  âm     cảnh báo  FP       có            Đủ điều kiện H1; thiếu sự kiện phê duyệt canary từ sổ thay đổi
+  N2  âm     không     TN       có            DNS tới update.minhhai.test thuộc danh sách cho phép
+  N3  âm     không     TN       có            Nạp thư viện ở MH-ORION-07, DNS ở MH-APP-02: khác máy
+  N4  âm     không     TN       có            DNS xảy ra trước nạp thư viện 31 phút (sai thứ tự và ngoài cửa sổ)
+
+CHỈ SỐ
+  TP = 3   FP = 1   FN = 1   TN = 3
+  Precision = TP/(TP+FP) = 3/4 = 75%
+  Recall    = TP/(TP+FN) = 3/4 = 75%
+  Khớp kết quả kỳ vọng trong Bảng A2: 8/8 ca
+
+KIỂM TRA BIÊN QUY TẮC (không tính vào chỉ số 8 ca)
+  [ĐẠT] DNS sau 30 phút (đúng biên): kỳ vọng cảnh báo, thực tế cảnh báo
+  [ĐẠT] DNS sau 31 phút (vượt biên 1 phút): kỳ vọng không, thực tế không
+  [ĐẠT] DNS trước nạp 5 phút (sai thứ tự): kỳ vọng không, thực tế không
+  [ĐẠT] DNS sau 5 phút nhưng khác máy: kỳ vọng không, thực tế không
+  Kết quả: 4/4 đạt
+
+GHI CHÚ: Tám ca được thiết kế trước để kiểm tra logic quy tắc. Precision/Recall không đo
+hiệu quả production và không dùng để hiệu chỉnh EF hoặc ARO trong mục 4.2 của báo cáo.
+==============================================================================

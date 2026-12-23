@@ -48,7 +48,8 @@ TITLE = {
 @lru_cache(maxsize=40)
 def font(size, style):
     if style == "mono":
-        return ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", size, index=0)
+        # SF Mono có đủ chữ hoa tiếng Việt (Menlo thiếu Ủ, Ả, Ố…)
+        return ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", size)
     index = {"bold": 0, "demi": 2, "body": 5}[style]
     return ImageFont.truetype("/System/Library/Fonts/Avenir Next.ttc", size, index=index)
 

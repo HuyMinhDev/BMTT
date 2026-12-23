@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="Arial, Helvetica, sans-serif">
+  <title>Hình 1. Sáu tầng phòng thủ và các điểm thực thi chính sách tại Minh Hải</title>
+  <desc>Mô hình Defense-in-Depth kết hợp micro-segmentation theo Zero Trust (NIST SP 800-207) cho doanh nghiệp giả định Minh Hải – Chuyên đề 1 SolarWinds/SUNBURST.</desc>
+  <defs>
+    <marker id="muiTen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#146c63"/>
+    </marker>
+    <marker id="muiTenXam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8494a6"/>
+    </marker>
+    <style>
+      .tieuDeTo { font-size: 24px; font-weight: 700; fill: #ffffff; }
+      .moTaTo   { font-size: 18px; fill: #ffffff; }
+      .hop      { fill: #eef2f7; stroke: #c9d4e0; stroke-width: 1.5; }
+      .hopXanh  { fill: #d5ede8; stroke: #8cc4b8; stroke-width: 1.5; }
+      .tieuDe   { font-size: 20px; font-weight: 700; fill: #172b45; }
+      .dong1    { font-size: 17px; fill: #172b45; }
+      .dong2    { font-size: 15px; fill: #4b5b6e; }
+      .luong    { stroke: #146c63; stroke-width: 4; fill: none; }
+      .giamSat  { stroke: #8494a6; stroke-width: 2.5; stroke-dasharray: 5 6; fill: none; }
+      .chuThich { font-size: 15px; fill: #172b45; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="690" fill="#ffffff"/>
+
+  <!-- L1 Quản trị và chuỗi cung ứng -->
+  <rect x="25" y="22" width="1150" height="80" rx="8" fill="#172b45"/>
+  <text x="50" y="55" class="tieuDeTo">L1 Quản trị và chuỗi cung ứng</text>
+  <text x="50" y="82" class="moTaTo">Kiểm kê phiên bản · phê duyệt độc lập · nguồn gốc bản phát hành · chạy canary</text>
+
+  <!-- Hàng 1 -->
+  <rect x="25" y="130" width="335" height="110" rx="6" class="hop"/>
+  <text x="50" y="165" class="tieuDe">Tiếp nhận cập nhật</text>
+  <text x="50" y="195" class="dong1">Kho duyệt và máy canary</text>
+  <text x="50" y="220" class="dong2">Bằng chứng trước khi mở rộng</text>
+
+  <rect x="428" y="130" width="340" height="110" rx="6" class="hop"/>
+  <text x="453" y="165" class="tieuDe">L4 Vùng Orion</text>
+  <text x="453" y="195" class="dong1">Máy chủ Orion, EDR/XDR</text>
+  <text x="453" y="220" class="dong2">Tài khoản dịch vụ tối thiểu quyền</text>
+
+  <rect x="835" y="130" width="340" height="110" rx="6" class="hop"/>
+  <text x="860" y="165" class="tieuDe">L2 Biên mạng</text>
+  <text x="860" y="195" class="dong1">NGFW · DNS · proxy · IDS/IPS</text>
+  <text x="860" y="220" class="dong2">PEP kiểm soát kết nối ra ngoài</text>
+
+  <!-- L3 Phân đoạn nội bộ -->
+  <rect x="25" y="282" width="1150" height="66" rx="6" class="hopXanh"/>
+  <text x="50" y="308" class="tieuDe">L3 Phân đoạn nội bộ</text>
+  <text x="50" y="334" class="dong2" style="fill:#172b45">PEP giữa các vùng · mặc định từ chối · Orion chỉ tới đích giám sát đã duyệt</text>
+
+  <!-- Hàng 3 -->
+  <rect x="25" y="390" width="335" height="115" rx="6" class="hop"/>
+  <text x="50" y="425" class="tieuDe">L5 Vùng danh tính</text>
+  <text x="50" y="455" class="dong1">PAW · PAM/JIT · IdP</text>
+  <text x="50" y="482" class="dong2">PE/PA: xác minh và cấp phiên</text>
+
+  <rect x="428" y="390" width="340" height="115" rx="6" class="hop"/>
+  <text x="453" y="425" class="tieuDe">Vùng nghiệp vụ</text>
+  <text x="453" y="455" class="dong1">Thiết bị được giám sát</text>
+  <text x="453" y="482" class="dong2">Chỉ luồng có chủ sở hữu và quyền</text>
+
+  <rect x="835" y="390" width="340" height="115" rx="6" class="hop"/>
+  <text x="860" y="425" class="tieuDe">L6 Dữ liệu và phục hồi</text>
+  <text x="860" y="455" class="dong1">M365 · kho dữ liệu · bản sao</text>
+  <text x="860" y="482" class="dong2">Kiểm toán và miền lưu trữ riêng</text>
+
+  <!-- SOC xuyên suốt -->
+  <rect x="25" y="555" width="1150" height="80" rx="8" fill="#172b45"/>
+  <text x="50" y="588" class="tieuDeTo" style="font-size:22px">SOC xuyên suốt: SIEM → SOAR → CSIRT</text>
+  <text x="50" y="615" class="moTaTo">DNS/proxy/EDR/IdP/audit → bộ thu → kho log chống sửa</text>
+
+  <!-- Luồng được phép theo chính sách -->
+  <line x1="360" y1="183" x2="422" y2="183" class="luong"/>
+  <line x1="768" y1="183" x2="828" y2="183" class="luong" marker-end="url(#muiTen)"/>
+  <line x1="598" y1="240" x2="598" y2="276" class="luong" marker-end="url(#muiTen)"/>
+  <line x1="598" y1="348" x2="598" y2="384" class="luong" marker-end="url(#muiTen)"/>
+  <line x1="768" y1="450" x2="828" y2="450" class="luong" marker-end="url(#muiTen)"/>
+
+  <!-- Điều khiển chính sách / dữ liệu giám sát -->
+  <line x1="195" y1="390" x2="195" y2="356" class="giamSat" marker-end="url(#muiTenXam)"/>
+  <line x1="1150" y1="240" x2="1150" y2="548" class="giamSat" marker-end="url(#muiTenXam)"/>
+  <line x1="180" y1="505" x2="180" y2="550" class="giamSat"/>
+  <line x1="598" y1="505" x2="598" y2="550" class="giamSat"/>
+  <line x1="1000" y1="505" x2="1000" y2="550" class="giamSat"/>
+
+  <!-- Chú thích -->
+  <line x1="30" y1="665" x2="85" y2="665" class="luong" marker-end="url(#muiTen)"/>
+  <text x="100" y="670" class="chuThich">Luồng được phép theo chính sách</text>
+  <line x1="465" y1="665" x2="520" y2="665" class="giamSat" marker-end="url(#muiTenXam)"/>
+  <text x="535" y="670" class="chuThich">Điều khiển chính sách hoặc dữ liệu giám sát</text>
+</svg>

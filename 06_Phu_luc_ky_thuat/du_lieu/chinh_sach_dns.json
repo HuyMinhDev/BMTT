@@ -1,0 +1,9 @@
+{
+  "mo_ta": "Danh sách đích DNS được phép cho vùng Orion của Minh Hải (giả định). Đích canary chưa được thêm vì sổ thay đổi chưa gửi sự kiện phê duyệt.",
+  "cho_phep": [
+    "update.minhhai.test",
+    "api.minhhai.test",
+    "time.minhhai.test",
+    "mh-dns-01.minhhai.test"
+  ]
+}

@@ -1,0 +1,9 @@
+ca,nhan,su_kien,thiet_ke,ket_qua_ky_vong
+P1,duong,E01;E02,"Cùng máy, DNS ngoài chính sách 5 phút sau nạp thư viện bất thường",TP
+P2,duong,E03;E04,"Cùng máy, DNS ngoài chính sách đúng 30 phút sau (biên cửa sổ)",TP
+P3,duong,E05;E06,"Cùng máy, DNS ngoài chính sách 18 phút sau",TP
+P4,duong,E07;E08,"Ca dương nhưng cảm biến EDR mất kết nối, chỉ còn DNS",FN
+N1,am,E09;E10,"Canary hợp lệ nhưng log thiếu ngữ cảnh phê duyệt thay đổi",FP
+N2,am,E11;E12,"DNS tới đích thuộc danh sách cho phép",TN
+N3,am,E13;E14,"Nạp thư viện và DNS nằm trên hai máy khác nhau",TN
+N4,am,E15;E16,"DNS xảy ra trước nạp thư viện 31 phút (sai thứ tự, ngoài cửa sổ)",TN

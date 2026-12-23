@@ -1,0 +1,16 @@
+{"event_id": "E01", "ts": "2026-11-18T02:00:00Z", "host": "MH-ORION-01", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry.dll", "baseline": "ngoai_ho_so"}
+{"event_id": "E02", "ts": "2026-11-18T02:05:00Z", "host": "MH-ORION-01", "source": "dns", "event_type": "dns_query", "query": "telemetry-sync.c2-lab.test", "resolver": "MH-DNS-01"}
+{"event_id": "E03", "ts": "2026-11-18T03:00:00Z", "host": "MH-ORION-02", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry.dll", "baseline": "ngoai_ho_so"}
+{"event_id": "E04", "ts": "2026-11-18T03:30:00Z", "host": "MH-ORION-02", "source": "dns", "event_type": "dns_query", "query": "status-api.c2-lab.test", "resolver": "MH-DNS-01"}
+{"event_id": "E05", "ts": "2026-11-18T04:00:00Z", "host": "MH-ORION-03", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry.dll", "baseline": "ngoai_ho_so"}
+{"event_id": "E06", "ts": "2026-11-18T04:18:00Z", "host": "MH-ORION-03", "source": "dns", "event_type": "dns_query", "query": "cdn-update.c2-lab.test", "resolver": "MH-DNS-01"}
+{"event_id": "E07", "ts": "2026-11-18T04:50:00Z", "host": "MH-ORION-04", "source": "edr_health", "event_type": "sensor_status", "status": "offline", "detail": "Mất heartbeat cảm biến EDR"}
+{"event_id": "E08", "ts": "2026-11-18T05:07:00Z", "host": "MH-ORION-04", "source": "dns", "event_type": "dns_query", "query": "metrics-relay.c2-lab.test", "resolver": "MH-DNS-01"}
+{"event_id": "E09", "ts": "2026-11-18T06:00:00Z", "host": "MH-ORION-05", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry-canary.dll", "baseline": "ngoai_ho_so"}
+{"event_id": "E10", "ts": "2026-11-18T06:10:00Z", "host": "MH-ORION-05", "source": "dns", "event_type": "dns_query", "query": "canary-check.minhhai.test", "resolver": "MH-DNS-01", "change_ref": null}
+{"event_id": "E11", "ts": "2026-11-18T07:00:00Z", "host": "MH-ORION-06", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry.dll", "baseline": "ngoai_ho_so"}
+{"event_id": "E12", "ts": "2026-11-18T07:12:00Z", "host": "MH-ORION-06", "source": "dns", "event_type": "dns_query", "query": "update.minhhai.test", "resolver": "MH-DNS-01"}
+{"event_id": "E13", "ts": "2026-11-18T08:00:00Z", "host": "MH-ORION-07", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry.dll", "baseline": "ngoai_ho_so"}
+{"event_id": "E14", "ts": "2026-11-18T08:09:00Z", "host": "MH-APP-02", "source": "dns", "event_type": "dns_query", "query": "sync-node.c2-lab.test", "resolver": "MH-DNS-01"}
+{"event_id": "E15", "ts": "2026-11-18T09:00:00Z", "host": "MH-ORION-08", "source": "dns", "event_type": "dns_query", "query": "beacon-test.c2-lab.test", "resolver": "MH-DNS-01"}
+{"event_id": "E16", "ts": "2026-11-18T09:31:00Z", "host": "MH-ORION-08", "source": "edr", "event_type": "image_load", "process": "SolarWinds.BusinessLayerHost.exe", "module": "mh-telemetry.dll", "baseline": "ngoai_ho_so"}
