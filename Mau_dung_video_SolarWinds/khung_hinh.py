@@ -1,6 +1,7 @@
 """Mẫu khung hình của video SolarWinds/SUNBURST."""
 
 from functools import lru_cache
+from pathlib import Path
 from math import atan2, cos, hypot, pi, sin
 from bisect import bisect_right
 from subprocess import Popen, PIPE
@@ -45,13 +46,21 @@ TITLE = {
 }
 
 
+MAC_FONTS = Path("/System/Library/Fonts")
+WIN_FONTS = Path("C:/Windows/Fonts")
+# Windows không có Avenir Next / SF Mono: dùng Segoe UI và Consolas (đều đủ dấu tiếng Việt)
+WIN_STYLE = {"bold": "segoeuib.ttf", "demi": "seguisb.ttf", "body": "segoeui.ttf", "mono": "consola.ttf"}
+
+
 @lru_cache(maxsize=40)
 def font(size, style):
-    if style == "mono":
-        # SF Mono có đủ chữ hoa tiếng Việt (Menlo thiếu Ủ, Ả, Ố…)
-        return ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", size)
-    index = {"bold": 0, "demi": 2, "body": 5}[style]
-    return ImageFont.truetype("/System/Library/Fonts/Avenir Next.ttc", size, index=index)
+    if (MAC_FONTS / "Avenir Next.ttc").exists():
+        if style == "mono":
+            # SF Mono có đủ chữ hoa tiếng Việt (Menlo thiếu Ủ, Ả, Ố…)
+            return ImageFont.truetype(str(MAC_FONTS / "SFNSMono.ttf"), size)
+        index = {"bold": 0, "demi": 2, "body": 5}[style]
+        return ImageFont.truetype(str(MAC_FONTS / "Avenir Next.ttc"), size, index=index)
+    return ImageFont.truetype(str(WIN_FONTS / WIN_STYLE[style]), size)
 
 
 @lru_cache(maxsize=1024)
@@ -253,9 +262,13 @@ def install(f, kind, t, c):
     progress = .98 + .02 * complete if opening else complete
     f.rect((x0+45,502,x0+45+(x1-x0-90)*max(progress,.016),513),MINT if complete>.98 else BLUE,None,5)
     f.text((x1-45,543),f"{round(progress*100)}%",21,MINT if complete>.98 else BLUE,"mono","rm")
-    f.chip(x0+45,568,"Chữ ký hợp lệ",MINT)
+    w1 = f.chip(x0+45,568,"Chữ ký hợp lệ",MINT)
     if complete>.97:
-        f.chip(x0+268,568,"Đã cài bản cập nhật",BLUE)
+        w2 = f.chip(x0+45+w1+14,568,"Đã cài bản cập nhật",BLUE)
+        if kind=="install" and t>=4.2:
+            f.chip(x0+45+w1+w2+28,568,"SUNBURST ngủ chờ 12–14 ngày",GOLD)
+    if kind=="install" and len(c)>1 and t>=c[1]["start"]+2.5:
+        f.text((x0+45,640),"Chữ ký chỉ bảo vệ gói từ lúc ký, không chứng minh mã trước khi ký là sạch.",21,TEXT)
     if replay:
         f.text((x1-45,588),"Phát lại cùng máy chủ và gói cập nhật",21,TEXT,"body","rm")
 
@@ -277,7 +290,7 @@ def supply(f,t,c):
     if packed and not arrived:
         f.pulse(1003,410,1126,410,t-9.9,MINT) if t>=9.9 else None
     if inserted:
-        f.chip(95,470,"SUNBURST vào bản dựng",GOLD,20)
+        f.chip(95,470,"SUNSPOT chèn SUNBURST",GOLD,20)
     if packed:
         f.chip(630,470,"Chứa SUNBURST",GOLD,20)
     if signed:
@@ -285,12 +298,12 @@ def supply(f,t,c):
     if arrived:
         f.chip(1164,470,"Đã nhận bản cập nhật",MINT,20)
     panel(f,(72,564,1528,695))
-    events = [(1.0,"SUNBURST vào bản dựng",GOLD),(7.0,"Ký gói cập nhật",MINT),(12.0,"Phân phối qua kênh chính thức",BLUE)]
+    events = [(1.0,"SUNSPOT chèn mã khi build",GOLD),(7.0,"Ký gói cập nhật",MINT),(12.0,"Phân phối qua kênh chính thức",BLUE)]
     for i,(at,name,color) in enumerate(events):
         x = 106 + 478*i
         f.dot(x,606,6,color if t>=at else EDGE)
         f.text((x+16,606),name,24,color if t>=at else DIM,"demi")
-    f.text((106,657),"Nguồn · Công bố điều tra của SolarWinds, 11.01.2021",18,DIM)
+    f.text((106,657),"Nguồn · Điều tra SUNSPOT của CrowdStrike và SolarWinds, 11.01.2021",18,DIM)
 
 
 def event_table(f,y,show_first,show_second,highlight=False):
@@ -342,6 +355,8 @@ def outbound(f,t,c):
     if t>4.6:
         f.pulse(983,469,1121,469,t-4.6,GOLD)
         f.chip(619,590,"Kết nối đi qua",GOLD,24)
+    if t>6.0:
+        f.text((106,664),"Vụ thật · SUNBURST giấu tên miền nạn nhân trong subdomain của avsvmcloud[.]com (DGA) để kẻ tấn công chọn mục tiêu.",19,DIM)
 
 
 def identity_path(f,kind,t,c):
@@ -354,6 +369,9 @@ def identity_path(f,kind,t,c):
         if t>=2.15:
             f.chip(568,400,"Nguy cơ nếu quyền quá rộng",GOLD,21)
             f.text((800,583),"Nét đứt biểu thị đường lan truyền có thể xảy ra.",26,DIM,"body","mm")
+        if t>=4.0:
+            f.rect((108,615,1491,672),blend(SUB,GOLD,.06),blend(EDGE,GOLD,.3),12)
+            f.text((800,643),"Vụ thật · Chiếm AD FS, lấy khóa ký token, tự tạo token SAML (Golden SAML) và vượt qua MFA",21,GOLD,"demi","mm")
         return
     f.line([(795,344),(795,522)],EDGE,2)
     f.text((795,336),"Ranh giới phân đoạn",21,BLUE,"demi","mm")
@@ -409,8 +427,8 @@ CARDS = {
         ("lock","Kho bằng chứng",["Hồ sơ MH-014","Lưu bản sao để điều tra"],MINT),
     ],
     "identity": [
-        ("person","Đăng nhập bất thường",["Rà soát hoạt động đăng nhập","liên quan đến máy chủ Orion"],BLUE),
-        ("shield","Thay đổi đặc quyền",["Kiểm tra thay đổi vai trò","và quyền quản trị"],GOLD),
+        ("person","Đăng nhập bất thường",["Phiên cloud không có sự kiện","đăng nhập tương ứng ở AD FS"],BLUE),
+        ("shield","Thay đổi đặc quyền",["Vai trò quản trị, chứng thư","ký token, quan hệ liên kết"],GOLD),
         ("network","Phạm vi ảnh hưởng",["Đối chiếu sự kiện trên","các hệ thống liên quan"],MINT),
     ],
     "restore": [
@@ -458,7 +476,7 @@ def response(f,kind,t,c):
     if kind=="verify" and t>=c[1]["start"]:
         f.text((73,675),"Các bản ghi cùng trỏ về MH-ORION-01.",23,MINT,"demi")
     if kind=="identity":
-        f.text((73,675),"Tham chiếu · Hướng dẫn ứng cứu CISA AR21-134A",18,DIM)
+        f.text((73,675),"Tham chiếu · CISA AR21-134A · Thay chứng thư ký token AD FS, reset krbtgt hai lần, thu hồi phiên",18,DIM)
     if kind=="restore" and t>=7.65:
         f.text((73,675),"Đã kiểm tra hoạt động · Kết nối lại có kiểm soát",23,MINT,"demi")
 
