@@ -12,7 +12,7 @@ python3 kiem_chung_phat_hien.py --cua-so 29  # thử độ nhạy của cửa s�
 python3 kiem_chung_phat_hien.py --khong-ghi  # chỉ in kết quả, không ghi đè nhat_ky/
 ```
 
-Script cần Python 3.8 trở lên và chỉ dùng thư viện chuẩn. Nó đọc dữ liệu cục bộ, không kết nối mạng.
+Script cần Python 3.8 trở lên và chỉ dùng thư viện chuẩn. Nó đọc dữ liệu cục bộ, không kết nối mạng. Trên Windows dùng `python` hoặc `py` thay cho `python3`; script tự chuyển đầu ra sang UTF-8 nên in được tiếng Việt trên cmd/PowerShell.
 
 Kết quả mong đợi với cửa sổ 30 phút: **TP = 3, FP = 1, FN = 1, TN = 3**, **Precision = 75%**, **Recall = 75%**, khớp **8/8** ca trong Bảng A2.
 
@@ -27,7 +27,7 @@ Kết quả mong đợi với cửa sổ 30 phút: **TP = 3, FP = 1, FN = 1, TN 
 | `nhat_ky/ket_qua_kiem_chung.log` | Nhật ký kết quả, có SHA-256 của dữ liệu đầu vào | Bảng 15 |
 | `nhat_ky/canh_bao.jsonl` | Cảnh báo H1 và ticket thiếu dữ liệu ở dạng máy đọc được | Mục 3.4.1 |
 | `anh_chup/ket_qua_kiem_chung.png` | Ảnh kết quả chạy script, dựng từ đúng nội dung nhật ký | Mục 4.1 |
-| `so_do/hinh1_kien_truc_sau_tang.svg` | Sơ đồ gốc dạng vector của Hình 1 (Defense-in-Depth và micro-segmentation) | Mục 3.2, Hình 1 |
+| `so_do/hinh2_kien_truc_sau_tang.svg` | Sơ đồ gốc dạng vector của Hình 2 (Defense-in-Depth và micro-segmentation) | Mục 3.2, Hình 2 |
 | `phan_cong/Phieu_phan_cong_va_danh_gia_cheo.docx` | Phiếu phân công công việc và phiếu đánh giá chéo thành viên | Quy cách nộp sản phẩm |
 
 ## Quy tắc H1

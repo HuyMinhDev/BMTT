@@ -23,6 +23,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -167,6 +168,9 @@ def main() -> int:
     ap.add_argument("--cua-so", type=int, default=30, help="Cửa sổ tương quan, tính bằng phút (mặc định 30)")
     ap.add_argument("--khong-ghi", action="store_true", help="Chỉ in ra màn hình, không ghi thư mục nhat_ky/")
     args = ap.parse_args()
+    for luong in (sys.stdout, sys.stderr):
+        if hasattr(luong, "reconfigure"):
+            luong.reconfigure(encoding="utf-8")  # console Windows mặc định cp1252/cp1258
     cua_so = timedelta(minutes=args.cua_so)
 
     su_kien = doc_su_kien(TEP_SU_KIEN)
