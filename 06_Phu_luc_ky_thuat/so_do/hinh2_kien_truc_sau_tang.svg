@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="Arial, Helvetica, sans-serif">
-  <title>Hình 1. Sáu tầng phòng thủ và các điểm thực thi chính sách tại Minh Hải</title>
+  <title>Hình 2. Sáu tầng phòng thủ và các điểm thực thi chính sách tại Minh Hải</title>
   <desc>Mô hình Defense-in-Depth kết hợp micro-segmentation theo Zero Trust (NIST SP 800-207) cho doanh nghiệp giả định Minh Hải – Chuyên đề 1 SolarWinds/SUNBURST.</desc>
   <defs>
     <marker id="muiTen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
@@ -72,7 +72,7 @@
   <text x="50" y="615" class="moTaTo">DNS/proxy/EDR/IdP/audit → bộ thu → kho log chống sửa</text>
 
   <!-- Luồng được phép theo chính sách -->
-  <line x1="360" y1="183" x2="422" y2="183" class="luong"/>
+  <line x1="360" y1="183" x2="422" y2="183" class="luong" marker-end="url(#muiTen)"/>
   <line x1="768" y1="183" x2="828" y2="183" class="luong" marker-end="url(#muiTen)"/>
   <line x1="598" y1="240" x2="598" y2="276" class="luong" marker-end="url(#muiTen)"/>
   <line x1="598" y1="348" x2="598" y2="384" class="luong" marker-end="url(#muiTen)"/>

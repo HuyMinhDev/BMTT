@@ -12,6 +12,7 @@ Tệp này ghi lại các phiên bản của bộ bài nộp, từ bản đầu 
 | v1.1 | 23/12/2026 | `aa40f56` | Nguyễn Minh Huy | Hoàn thiện bộ nộp: báo cáo DOCX/PDF, phụ lục kỹ thuật, phiếu phân công, lồng tiếng video |
 | v1.2 | 23/12/2026 | `3bfda4f` | Nguyễn Minh Huy | Cập nhật slide trình bày |
 | v2.0 | 23/12/2026 | `7009165` → `215f711` | Nguyễn Minh Tân | Đợt chỉnh sửa lớn theo 4 giai đoạn: slide → video → báo cáo → các tệp liên quan |
+| v2.1 | 24/12/2026 | _(chưa commit)_ | Nguyễn Thị Thanh Mai | Bổ sung căn cứ pháp lý và chuẩn định lượng rủi ro (ENISA 2012, NIST IR 8286A Rev. 1 2025) vào báo cáo, slide, bảng tính và tài liệu tham khảo |
 
 ---
 
@@ -130,6 +131,39 @@ Quyết định đã chốt trước khi sửa:
   - Đóng gói lại `06_Phu_luc_ky_thuat_SolarWinds.zip`.
 - **Bảng tính Excel:** đã rà soát, không cần sửa (không chứa tên trường, số mục, số hình hay số slide).
 - **Kiểm tra chéo:** báo cáo, slide và phiếu khớp nhau về số liệu (18.000; 33.000; ALE 4,90 → 1,37; 96,11%), MSSV, lớp, GVHD và tên trường.
+
+---
+
+## v2.1 – Căn cứ pháp lý và chuẩn định lượng rủi ro (24/12/2026, _chưa commit_)
+
+Người thực hiện: Nguyễn Thị Thanh Mai (phần phụ trách: mục pháp lý, slide 15–16, 20, 22–23; bảng tính rủi ro).
+
+Mục tiêu: bổ sung căn cứ pháp lý cho phần khuyến nghị và làm rõ cơ sở chuẩn mực cho các tham số định lượng rủi ro (ALE/ARO/SLE), bổ sung thêm hai nguồn chuẩn bên cạnh NIST SP 800-30.
+
+> **Lưu ý:** các thay đổi dưới đây đã sửa trong tệp nhưng **chưa commit**. Sau khi commit, cập nhật lại cột Commit trong bảng tổng quan và tiêu đề mục này.
+
+### Báo cáo `01_Bao_cao_SolarWinds.docx` và `.pdf`
+
+- **Pháp lý:** cập nhật **Bảng 14** phần căn cứ pháp lý.
+- **Mục 4.2** – bổ sung hai nguồn chuẩn cho ước lượng tần suất/thiệt hại (ARO, ALE):
+  - **ENISA (2012)** – phương pháp đánh giá rủi ro.
+  - **NIST IR 8286A Rev. 1 (2025)** – gắn kết rủi ro an ninh mạng với rủi ro doanh nghiệp.
+  - Giữ **NIST SP 800-30** ở mục 2.6 (và slide 14) làm khung tham chiếu chính; hai nguồn trên là bổ trợ.
+- **Danh mục tài liệu tham khảo:** thêm mục ENISA (2012) và NIST IR 8286A Rev. 1 (2025) theo APA 7.
+
+### Slide `02_Trinh_bay_SolarWinds.pptx`
+
+- **Slide 20** – cập nhật nội dung căn cứ pháp lý khớp với Bảng 14.
+- **Slide 22** – bổ sung ENISA và NIST IR 8286A làm nguồn chuẩn cho tham số định lượng rủi ro.
+
+### Bảng tính `03_Bang_tinh_rui_ro_SolarWinds.xlsx`
+
+- Sheet **Hướng dẫn**: ghi rõ nguồn chuẩn (ENISA 2012, NIST IR 8286A Rev. 1 2025) bên cạnh SP 800-30 cho các tham số SLE/ARO/ALE. Công thức và kết quả (ALE 4,90 → 1,37; ROSI 96,11%) không đổi.
+
+### Phụ lục kỹ thuật
+
+- `06_Phu_luc_ky_thuat/so_do/hinh2_kien_truc_sau_tang.svg`: chỉnh lại mũi tên của **Hình 2** (sơ đồ phòng thủ sáu tầng).
+- Đóng gói lại `06_Phu_luc_ky_thuat_SolarWinds.zip` cho khớp.
 
 ---
 
